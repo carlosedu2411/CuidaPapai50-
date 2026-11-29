@@ -6,6 +6,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+import java.util.Map;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,4 +22,6 @@ public class UserProfileResponse {
 
     private String role;
     private UserPreferencesDto preferences;
+    private List<String> conditions;
+    private List<Map<String, String>> medications;
 }

@@ -1,10 +1,25 @@
 package com.cuidapapai.api.config;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 @Component
 public class UserResolver {
+
+    public String resolveAuthenticatedUserId(HttpServletRequest request) {
+        String authHeader = request != null ? request.getHeader("Authorization") : null;
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Token de autenticação obrigatório.");
+        }
+
+        String token = authHeader.substring(7).trim();
+        if (!token.startsWith("token_") || token.substring(6).isBlank()) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Token de autenticação inválido.");
+        }
+        return token.substring(6).trim();
+    }
 
     public String resolveUserId(HttpServletRequest request) {
         String param = request != null ? request.getParameter("user_id") : null;
