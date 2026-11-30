@@ -1,6 +1,8 @@
 package com.cuidapapai.api.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,8 +15,13 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder
 public class CreateCareTaskRequest {
+
+    @NotBlank (message = "O campo categoria é obrigatório")
     private String category;
+
+    @NotBlank (message = "O campo título é obrigatório")
     private String title;
+
     private String subtitle;
 
     @JsonProperty("color_hex")

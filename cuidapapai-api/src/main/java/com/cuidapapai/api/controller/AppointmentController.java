@@ -5,6 +5,7 @@ import com.cuidapapai.api.dto.AppointmentResponse;
 import com.cuidapapai.api.dto.CreateAppointmentRequest;
 import com.cuidapapai.api.service.AppointmentService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,7 +34,7 @@ public class AppointmentController {
     @PostMapping
     public ResponseEntity<AppointmentResponse> createAppointment(
             HttpServletRequest request,
-            @RequestBody CreateAppointmentRequest body
+            @Valid @RequestBody CreateAppointmentRequest body
     ) {
         String userId = userResolver.resolveUserId(request);
         AppointmentResponse created = appointmentService.createAppointment(userId, body);
@@ -44,7 +45,7 @@ public class AppointmentController {
     public ResponseEntity<AppointmentResponse> updateAppointment(
             HttpServletRequest request,
             @PathVariable String id,
-            @RequestBody CreateAppointmentRequest body
+            @Valid @RequestBody CreateAppointmentRequest body
     ) {
         String userId = userResolver.resolveUserId(request);
         return ResponseEntity.ok(appointmentService.updateAppointment(userId, id, body));

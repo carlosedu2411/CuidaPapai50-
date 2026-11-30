@@ -7,6 +7,7 @@ import com.cuidapapai.api.dto.ToggleCareTaskRequest;
 import com.cuidapapai.api.dto.ToggleCareTaskResponse;
 import com.cuidapapai.api.service.CareTaskService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +32,7 @@ public class CareTaskController {
     @PostMapping
     public ResponseEntity<CareTaskResponse> createCareTask(
             HttpServletRequest request,
-            @RequestBody CreateCareTaskRequest body
+            @Valid @RequestBody CreateCareTaskRequest body
     ) {
         String userId = userResolver.resolveUserId(request);
         CareTaskResponse created = careTaskService.createCareTask(userId, body);
@@ -41,7 +42,7 @@ public class CareTaskController {
     @PatchMapping("/{id}/toggle")
     public ResponseEntity<ToggleCareTaskResponse> toggleTask(
             @PathVariable("id") String id,
-            @RequestBody(required = false) ToggleCareTaskRequest request
+            @Valid @RequestBody(required = false) ToggleCareTaskRequest request
     ) {
         return ResponseEntity.ok(careTaskService.toggleTask(id, request));
     }

@@ -7,6 +7,7 @@ import com.cuidapapai.api.dto.TakeMedicationRequest;
 import com.cuidapapai.api.dto.TakeMedicationResponse;
 import com.cuidapapai.api.service.MedicationService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +32,7 @@ public class MedicationController {
     @PostMapping
     public ResponseEntity<MedicationResponse> createMedication(
             HttpServletRequest request,
-            @RequestBody CreateMedicationRequest body
+            @Valid @RequestBody CreateMedicationRequest body
     ) {
         String userId = userResolver.resolveUserId(request);
         MedicationResponse created = medicationService.createMedication(userId, body);
