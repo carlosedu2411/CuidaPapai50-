@@ -37,11 +37,7 @@ As tecnologias utilizadas estão relacionadas à implementação da aplicação 
 
 Novas funcionalidades e melhorias poderão ser adicionadas ao longo do desenvolvimento.
 
-## Desenvolvedor
 
-**Carlos Eduardo**
-
-- GitHub: [@carlosedu2411](https://github.com/carlosedu2411)
 
 ---
 
